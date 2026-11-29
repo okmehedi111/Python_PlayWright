@@ -17,6 +17,7 @@ class TestAlertsHandling:
 
         browser.open_url(TEST_APP_URL)
 
+
         # Navigate to JavaScript Alerts
         main_page = MainPage(browser.page)
         main_page.click_navigation_link("JavaScript Alerts")
