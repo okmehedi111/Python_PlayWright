@@ -16,10 +16,11 @@ class TestAlertsHandling:
     def test_alert_handling_ok(self, browser: Browser):
 
         browser.open_url(TEST_APP_URL)
+        main_page = MainPage(browser.page)
+        assert main_page.is_page_open() is True
 
 
         # Navigate to JavaScript Alerts
-        main_page = MainPage(browser.page)
         main_page.click_navigation_link("JavaScript Alerts")
 
         # Initialize JavaScript Alerts Page
