@@ -1,6 +1,6 @@
-# Automated Testing Project
+# Python BDD Automation Framework
 
-This project is designed for automated testing using Playwright and Pytest frameworks. It is architecturally aligned with the JS Playwright and Aquality frameworks.
+A framework for test automation using the Behavior Driven Development (BDD) approach.
 
 ## Project Structure
 
@@ -17,17 +17,32 @@ This project is designed for automated testing using Playwright and Pytest frame
 │   │   └── pages/          # BasePage class
 │   └── utils/              # Utilities (EnvProvider, ConfigParser)
 ├── pages/                  # Application-specific Page Objects
-├── tests/                  # Application-specific Test Scripts
-├── conftest.py             # Pytest fixtures and browser initialization
-└── pytest.ini              # Pytest configuration and markers
+├── tests/                  
+│   └── features/           # BDD Feature files and Behave environment hooks
+│       └── steps/          # Step definition implementations
 ```
 
-## Installing Dependencies
+## 🛠️ Technologies
 
-To get started, install the necessary dependencies by running command:
+- ![Python](https://img.shields.io/badge/Python-3.8+-blue?style=flat-square&logo=python)
+- ![Behave](https://img.shields.io/badge/Behave-1.2.6-green?style=flat-square)
+- ![Playwright](https://img.shields.io/badge/Playwright-1.48.0-yellow?style=flat-square&logo=playwright)
+- ![Allure](https://img.shields.io/badge/Allure-2.8.0-orange?style=flat-square&logo=qameta)
 
-```sh
-pip install -r requirements.txt
+## 🚀 Running Tests
+
+### Basic Run of All Tests
+
+```bash
+# Run all tests
+behave
+```
+
+### Running a Specific Feature File
+
+```bash
+# Run specific feature
+behave tests/features/your_test_feature.feature
 ```
 
 ## Environment Setup (Secrets Management)
@@ -39,25 +54,38 @@ Before running the tests for the first time, you must configure your local envir
 
 If you forget to set this up, the framework's `EnvProvider` will explicitly halt test execution and warn you.
 
-## Running Tests with Markers
 
-You can run tests using markers with the `-m` flag. For example, to run the demo test:
+### Running Tests by Tags
 
-```sh
-pytest -m demo
+```bash
+# Run tests with a specific tag
+behave --tags=@smoke
+
+# Exclude tests with a specific tag
+behave --tags=~@skip
+
+# Run tests with multiple tags (AND condition)
+behave --tags=@smoke --tags=@critical
+
+# Run tests with multiple tags (OR condition)
+behave --tags=@smoke,@critical
 ```
 
-For more details of running tests with Pytest, see [Running Tests with Pytest](https://docs.pytest.org/en/latest/how-to/usage.html).
+### Running with Parameters
 
-## Running Tests with different options
+```bash
+# Run with a specific browser
+behave -D browser=firefox
 
-To run tests with different configurations, such as specific browsers or in headless mode, use the `--browser` and `--headless` flags. By default, headless mode is disabled (False):
+# Run in headless mode
+behave -D headless=true
 
-```sh
-pytest --browser=firefox --headless
+# Combined run
+behave -D browser=webkit -D headless=true tests/features
 ```
 
-## Useful Links
+### Generating Allure Reports
 
-- [Pytest Documentation](https://docs.pytest.org/en/latest/)
-- [Running Tests with Pytest](https://docs.pytest.org/en/latest/how-to/usage.html)
+```bash
+# Display allure report
+allure serve allure-results

@@ -38,6 +38,7 @@ class BasePage:
         return self._unique_element.state.is_displayed()
 
 
+
     def wait_for_page_to_load(self) -> None:
         """Wait for the page's unique element to become visible."""
         logger.debug(f"Waiting for page '{self.name}' to load")
