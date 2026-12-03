@@ -10,7 +10,7 @@ def step_impl(context):
     message = secure_area_page.get_message_text()
     assert message == context.test_config.get("login_success_message")
 
-@when('I log out')
+@when('the user logs out')
 def step_impl(context):
     secure_area_page: SecureAreaPage = context.page_factory.get_page(SecureAreaPage)
     secure_area_page.click_logout_button()

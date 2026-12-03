@@ -2,7 +2,7 @@ from behave import when, then
 from pages.login_page import LoginPage
 from framework.utils.env_provider import EnvProvider
 
-@when('I log in with valid credentials')
+@when('the user logs in with valid credentials')
 def step_impl(context):
     login_page: LoginPage = context.page_factory.get_page(LoginPage)
     login_page.wait_for_page_to_load()
