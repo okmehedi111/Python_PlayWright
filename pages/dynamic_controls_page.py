@@ -21,8 +21,10 @@ class DynamicControlsPage(BasePage):
                                "Dynamic Controls Page Header")
         super().__init__(page, unique_element, "Dynamic Controls Page")
         self._checkbox = Checkbox(page, CHECKBOX_LOCATOR, "Checkbox")
-        self._remove_button = Button(page, page.get_by_role("button", name=REMOVE_BUTTON_NAME, exact=True), "Remove button")
-        self._enable_button = Button(page, page.get_by_role("button", name=ENABLE_BUTTON_NAME, exact=True), "Enable button")
+        self._remove_button = Button(page, page.get_by_role("button", name=REMOVE_BUTTON_NAME, exact=True),
+                                     "Remove button")
+        self._enable_button = Button(page, page.get_by_role("button", name=ENABLE_BUTTON_NAME, exact=True),
+                                     "Enable button")
         self._input_field = Input(page, INPUT_FIELD_LOCATOR, "Input field")
 
     @step("Remove the checkbox and wait until it disappears")

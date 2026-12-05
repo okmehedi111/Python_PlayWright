@@ -19,8 +19,7 @@ def _get_file_for_upload(test_config: dict) -> Path:
 
 @then("the 'File Upload' page is open")
 def step_file_upload_page_is_open(context):
-    file_upload_page: FileUploadPage = context.page_factory.get_page(FileUploadPage)
-    file_upload_page.wait_for_page_to_load()
+    file_upload_page: FileUploadPage = context.page_factory.get_loaded_page(FileUploadPage)
     assert file_upload_page.is_page_open() is True
 
 
@@ -29,6 +28,6 @@ def step_upload_test_file(context):
     file_path = _get_file_for_upload(context.test_config)
     context.uploaded_file_name = file_path.name  # saved for the check on the next page
 
-    file_upload_page: FileUploadPage = context.page_factory.get_page(FileUploadPage)
+    file_upload_page: FileUploadPage = context.page_factory.get_loaded_page(FileUploadPage)
     file_upload_page.upload_file(str(file_path))
     file_upload_page.click_upload_button()

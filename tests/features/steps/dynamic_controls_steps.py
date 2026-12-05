@@ -20,12 +20,14 @@ def step_type_in_input_field(context, text):
 
 @then("the checkbox is removed")
 def step_verify_checkbox_removed(context):
-    assert not context.page_factory.get_loaded_page(DynamicControlsPage).is_checkbox_displayed(), "Checkbox is still displayed"
+    dynamic_controls_page: DynamicControlsPage = context.page_factory.get_loaded_page(DynamicControlsPage)
+    assert not dynamic_controls_page.is_checkbox_displayed(), "Checkbox is still displayed"
 
 
 @then("the input field is enabled")
 def step_verify_input_field_enabled(context):
-    assert context.page_factory.get_loaded_page(DynamicControlsPage).is_input_field_enabled(), "Input field is not enabled"
+    dynamic_controls_page: DynamicControlsPage = context.page_factory.get_loaded_page(DynamicControlsPage)
+    assert dynamic_controls_page.is_input_field_enabled(), "Input field is not enabled"
 
 
 @then('the input field value is "{expected_value}"')

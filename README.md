@@ -2,11 +2,11 @@
 
 A framework for test automation using the Behavior Driven Development (BDD) approach.
 
-## Project Structures
+## Project Structure
 
 ```
 ├── .env.example            # Template for environment variables (secrets)
-├── configs/                # Configuration files (settings.py, test_data.json)
+├── configs/                # Configuration files (settings.py, test_data/configuration.json)
 ├── framework/              # Core framework components
 │   ├── logger/             # Custom logging implementation
 │   ├── ui/                 # UI components
@@ -59,16 +59,16 @@ If you forget to set this up, the framework's `EnvProvider` will explicitly halt
 
 ```bash
 # Run tests with a specific tag
-behave --tags=@smoke
+behave --tags=@tag_name
 
 # Exclude tests with a specific tag
 behave --tags=~@skip
 
 # Run tests with multiple tags (AND condition)
-behave --tags=@smoke --tags=@critical
+behave --tags=@tag_one --tags=@tag_two
 
 # Run tests with multiple tags (OR condition)
-behave --tags=@smoke,@critical
+behave --tags=@tag_one,@tag_two
 ```
 
 ### Running with Parameters

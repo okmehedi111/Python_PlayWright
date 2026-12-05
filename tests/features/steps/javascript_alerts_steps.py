@@ -27,7 +27,8 @@ def step_click_js_prompt_and_enter_text(context, input_text):
 @then('the dialog message is "{expected_message}"')
 def step_verify_dialog_message(context, expected_message):
     actual_message = context.browser.dialog.last_message
-    assert actual_message == expected_message, f"Expected dialog message: '{expected_message}', Actual: '{actual_message}'"
+    assert actual_message == expected_message, \
+        f"Expected dialog message: '{expected_message}', Actual: '{actual_message}'"
 
 
 @then('the result message is "{expected_message}"')

@@ -14,7 +14,8 @@ class TableRow(BaseElement):
 
     DEFAULT_CELL_LOCATOR = "//td"
 
-    def __init__(self, page: Page, locator: Locator, name: str, cell_locator: Union[Locator, str] = DEFAULT_CELL_LOCATOR):
+    def __init__(self, page: Page, locator: Locator, name: str,
+                 cell_locator: Union[Locator, str] = DEFAULT_CELL_LOCATOR):
         super().__init__(page, locator, name, ElementType.TABLE_ROW)
         self.cell_locator = page.locator(cell_locator) if isinstance(cell_locator, str) else cell_locator
 

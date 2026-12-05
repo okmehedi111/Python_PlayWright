@@ -29,10 +29,11 @@ class Table(BaseElement):
         self.cell_locator = self.options.get('cell_locator')
 
     def get_table_header_row(self) -> TableRow:
-        logger.info(f"Get table Header Row")
+        logger.info("Get table Header Row")
 
-        header_row_locator =  self.find_child_locator(self.header_locator)
-        return TableRow(self._page, header_row_locator, f"Table: '{self._name}', Row: Header row", cell_locator=self.header_cell_locator)
+        header_row_locator = self.find_child_locator(self.header_locator)
+        return TableRow(self._page, header_row_locator, f"Table: '{self._name}', Row: Header row",
+                        cell_locator=self.header_cell_locator)
 
     def get_table_rows(self) -> List[TableRow]:
         """
@@ -40,9 +41,12 @@ class Table(BaseElement):
 
         :return: A list of TableRow objects representing each row in the table.
         """
-        logger.info(f"Get table rows...")
+        logger.info("Get table rows...")
         row_elements = self.find_all_child_locators(self.row_locator)
-        return [TableRow(self._page, row, f"Table: '{self._name}', Row #{i}", cell_locator=self.cell_locator) for i, row in enumerate(row_elements)]
+        return [
+            TableRow(self._page, row, f"Table: '{self._name}', Row #{i}", cell_locator=self.cell_locator)
+            for i, row in enumerate(row_elements)
+        ]
 
     def get_row_values(self) -> List[str]:
         """Retrieves all inner texts from the element."""
