@@ -2,7 +2,7 @@
 
 A framework for test automation using the Behavior Driven Development (BDD) approach.
 
-## Project Structure
+## Project Structures
 
 ```
 ├── .env.example            # Template for environment variables (secrets)
