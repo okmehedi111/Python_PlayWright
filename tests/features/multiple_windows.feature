@@ -1,11 +1,11 @@
-
 Feature: Multiple Windows
-  As a user, I want to open a link in a new window
+  As a user, I want to work with several browser tabs
 
-  Scenario: New window text is displayed
-    Given the main page is open
-    When the user navigates to the "Multiple Windows" page
-    Then the 'Multiple Windows' page is open
-    When the user opens a new window
-    Then the 'New Window' page is open
-      And the new window displays the text "New Window"
+  Scenario: Open a new tab, close it and return to the original tab
+    When the user opens the "/windows" page
+      And the user opens a new tab
+    Then the number of open tabs is 2
+      And the new tab heading is "New Window"
+    When the user closes the new tab and returns to the original tab
+    Then the number of open tabs is 1
+      And the original tab heading is "Opening a new window"

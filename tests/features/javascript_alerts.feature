@@ -1,25 +1,19 @@
-
 Feature: JavaScript Alerts
-  As a user, I want to handle JavaScript alerts
+  As a user, I want to handle JavaScript dialogs
 
   Scenario: Accept a JS alert
-    Given the main page is open
-    When the user navigates to the "JavaScript Alerts" page
+    When the user opens the "/javascript_alerts" page
       And the user clicks the JS Alert button and accepts the dialog
-    Then the result message is "You successfully clicked an alert"
+    Then the dialog message is "I am a JS Alert"
+      And the result message is "You successfully clicked an alert"
 
   Scenario: Dismiss a JS confirm dialog
-    Given the main page is open
-    When the user navigates to the "JavaScript Alerts" page
+    When the user opens the "/javascript_alerts" page
       And the user clicks the JS Confirm button and dismisses the dialog
-    Then the result message is "You clicked: Cancel"
+    Then the dialog message is "I am a JS Confirm"
+      And the result message is "You clicked: Cancel"
 
-
-  Scenario Outline: Enter text into a JS prompt dialog
-    Given the main page is open
-    When the user navigates to the "JavaScript Alerts" page
-      And the user clicks the JS Prompt button and enters "<input_text>"
-    Then the result message is "You entered: <input_text>"
-    Examples:
-      | input_text |
-      | hello      |
+  Scenario: Enter text into a JS prompt dialog
+    When the user opens the "/javascript_alerts" page
+      And the user clicks the JS Prompt button and enters "Selenium"
+    Then the result message is "You entered: Selenium"

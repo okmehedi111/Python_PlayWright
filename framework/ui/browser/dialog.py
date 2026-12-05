@@ -1,6 +1,6 @@
 import logging
 from enum import Enum
-from typing import Callable
+from typing import Callable, Optional
 
 from playwright.sync_api import Page, Dialog as PlaywrightDialog
 
@@ -21,10 +21,17 @@ class DialogHandler:
 
     def __init__(self, page: Page):
         self._page = page
+        self._registered_handler: Optional[Callable[[PlaywrightDialog], None]] = None
+        self._last_message: Optional[str] = None
 
     @property
     def page(self) -> Page:
         return self._page
+
+    @property
+    def last_message(self) -> Optional[str]:
+        """Text of the most recently handled dialog."""
+        return self._last_message
 
     def _wait_for_dialog_state(self, timeout: int = Timeouts.WAIT_PAGE_LOAD, should_be_open: bool = True) -> bool:
         """
@@ -93,15 +100,24 @@ class DialogHandler:
         browser.dialog.register_dialog_handler(browser.dialog.type_and_accept, prompt_text="Sample text")
         """
         logger.info("Register dialog handler")
+        self._remove_registered_handler()
 
         def dialog_handler(dialog: PlaywrightDialog):
+            self._last_message = dialog.message
             if dialog.type == DialogType.PROMPT.value:
                 action_func(dialog, prompt_text)
             else:
                 action_func(dialog)
 
+        self._registered_handler = dialog_handler
         self.page.on(PageEvent.DIALOG.value, dialog_handler)
         logger.debug("Dialog handler registered")
+
+    def _remove_registered_handler(self) -> None:
+        """Remove the previously registered handler so that two handlers never process the same dialog."""
+        if self._registered_handler:
+            self.page.remove_listener(PageEvent.DIALOG.value, self._registered_handler)
+            self._registered_handler = None
 
     @staticmethod
     def accept(dialog: PlaywrightDialog) -> None:

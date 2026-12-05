@@ -4,32 +4,44 @@ from pages.multiple_window_page import MultipleWindowsPage
 from pages.new_window_page import NewWindowPage
 
 
-@then("the 'Multiple Windows' page is open")
-def step_multiple_windows_page_is_open(context):
+def _get_multiple_windows_page(context) -> MultipleWindowsPage:
     multiple_windows_page: MultipleWindowsPage = context.page_factory.get_page(MultipleWindowsPage)
     multiple_windows_page.wait_for_page_to_load()
-    assert multiple_windows_page.is_page_open() is True
+    return multiple_windows_page
 
 
-@when('the user opens a new window')
-def step_open_new_window(context):
-    multiple_windows_page: MultipleWindowsPage = context.page_factory.get_page(MultipleWindowsPage)
-    # Pass the method itself (no parentheses): open_in_new_tab runs it
-    # inside expect_page() so the new tab is caught
+def _get_new_window_page(context) -> NewWindowPage:
+    new_window_page: NewWindowPage = context.page_factory.get_page(NewWindowPage)
+    new_window_page.wait_for_page_to_load()
+    return new_window_page
+
+
+@when("the user opens a new tab")
+def step_open_new_tab(context):
+    multiple_windows_page = _get_multiple_windows_page(context)
+    # Pass the method itself (no parentheses): open_in_new_tab runs it inside expect_page() to catch the new tab
     context.browser.open_in_new_tab(multiple_windows_page.click_here)
 
 
-@then("the 'New Window' page is open")
-def step_new_window_page_is_open(context):
-    new_window_page: NewWindowPage = context.page_factory.get_page(NewWindowPage)
-    new_window_page.wait_for_page_to_load()
-    assert new_window_page.is_page_open() is True
+@when("the user closes the new tab and returns to the original tab")
+def step_close_new_tab(context):
+    context.browser.window.close_current_window()
+    context.browser.window.switch_to_first_window()
 
 
-@then('the new window displays the text "{expected_text}"')
-def step_verify_new_window_text(context, expected_text):
-    new_window_page: NewWindowPage = context.page_factory.get_page(NewWindowPage)
-    actual_text = new_window_page.get_new_window_text()
-    assert actual_text == expected_text, (
-        f"Expected new window text: '{expected_text}', Actual: '{actual_text}'"
-    )
+@then("the number of open tabs is {expected_count:d}")
+def step_verify_tabs_count(context, expected_count):
+    actual_count = context.browser.window.get_windows_count()
+    assert actual_count == expected_count, f"Expected {expected_count} open tabs, Actual: {actual_count}"
+
+
+@then('the new tab heading is "{expected_heading}"')
+def step_verify_new_tab_heading(context, expected_heading):
+    actual_heading = _get_new_window_page(context).get_heading_text()
+    assert actual_heading == expected_heading, f"Expected heading: '{expected_heading}', Actual: '{actual_heading}'"
+
+
+@then('the original tab heading is "{expected_heading}"')
+def step_verify_original_tab_heading(context, expected_heading):
+    actual_heading = _get_multiple_windows_page(context).get_heading_text()
+    assert actual_heading == expected_heading, f"Expected heading: '{expected_heading}', Actual: '{actual_heading}'"

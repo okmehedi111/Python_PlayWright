@@ -1,16 +1,19 @@
 from behave import when, then
+
 from pages.secure_area_page import SecureAreaPage
 
-@then('the success message is displayed')
-def step_impl(context):
+
+def _get_secure_area_page(context) -> SecureAreaPage:
     secure_area_page: SecureAreaPage = context.page_factory.get_page(SecureAreaPage)
     secure_area_page.wait_for_page_to_load()
-    assert secure_area_page.is_page_open() is True
-    
-    message = secure_area_page.get_message_text()
-    assert message == context.test_config.get("login_success_message")
+    return secure_area_page
 
-@when('the user logs out')
-def step_impl(context):
-    secure_area_page: SecureAreaPage = context.page_factory.get_page(SecureAreaPage)
-    secure_area_page.click_logout_button()
+
+@then("the logout button is visible")
+def step_verify_logout_button(context):
+    assert _get_secure_area_page(context).is_logout_button_displayed() is True, "Logout button is not displayed"
+
+
+@when("the user logs out")
+def step_logout(context):
+    _get_secure_area_page(context).click_logout_button()

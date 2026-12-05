@@ -1,20 +1,20 @@
-import re
 from playwright.sync_api import Page
-from framework.ui.elements.label import Label
-from framework.ui.elements.button import Button
-from framework.ui.pages.base_page import BasePage
+
 from framework.ui.decorators.decorators import step
+from framework.ui.elements.button import Button
+from framework.ui.elements.label import Label
+from framework.ui.pages.base_page import BasePage
+
 
 class SecureAreaPage(BasePage):
     def __init__(self, page: Page):
-        unique_element = Label(page, page.get_by_role("heading", name="Secure Area", level=2), "Secure Area Page Header")
+        unique_element = Label(page, page.get_by_role("heading", name="Secure Area", level=2),
+                               "Secure Area Page Header")
         super().__init__(page, unique_element, "Secure Area Page")
-        self._message = Label(page, page.get_by_role("heading", name=re.compile(r"Welcome to the Secure Area", re.IGNORECASE)), "Success message")
-        self._logout_button = Button(page, page.get_by_text("Logout", exact=True), "Logout link")
+        self._logout_button = Button(page, page.get_by_role("link", name="Logout"), "Logout button")
 
-    @step("secure Area message")
-    def get_message_text(self) -> str:
-        return self._message.get_text()
+    def is_logout_button_displayed(self) -> bool:
+        return self._logout_button.state.is_displayed()
 
     @step("Click logout button")
     def click_logout_button(self) -> None:

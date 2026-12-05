@@ -38,6 +38,11 @@ class Input(BaseElement):
         logger.debug(f"Typing secret (with clear): {string_utils.mask_secret(value)}")
         self._type_text(text=value, clear=True)
 
+    @action("Clear {element}")
+    def clear(self) -> None:
+        """Removes any text from the input field."""
+        self.locator.clear()
+
     def get_value(self) -> str:
         """Retrieves the current value from the input field."""
         logger.debug(f"Retrieve value from element: '{self._name}'")

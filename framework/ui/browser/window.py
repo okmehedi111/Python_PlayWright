@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 DEFAULT_VIEWPORT_SIZE = {"width": 1920, "height": 1080}
+GET_SCREEN_SIZE_SCRIPT = "() => ({width: window.screen.availWidth, height: window.screen.availHeight})"
 
 
 class WindowManager:
@@ -50,6 +51,16 @@ class WindowManager:
         size = size_option or DEFAULT_VIEWPORT_SIZE
         logger.debug(f"Set browser window size to: {size}")
         self.page.set_viewport_size(size)
+
+    @step("Maximize browser window")
+    def maximize(self) -> None:
+        """Stretch the viewport to the available screen size (Playwright has no native maximize)."""
+        screen_size = self.page.evaluate(GET_SCREEN_SIZE_SCRIPT)
+        self.resize(screen_size)
+
+    def get_windows_count(self) -> int:
+        """Return the number of open windows (tabs) in the current browser context."""
+        return len(self.page.context.pages)
 
     @step("Switch to window by name")
     def switch_to_window(self, name: str) -> None:

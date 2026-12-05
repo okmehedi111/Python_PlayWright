@@ -1,36 +1,46 @@
-import uuid
-
 from behave import when, then
 
 from pages.dynamic_controls_page import DynamicControlsPage
 
 
-@then("the 'Dynamic Controls' page is open")
-def step_dynamic_controls_page_is_open(context):
+def _get_dynamic_controls_page(context) -> DynamicControlsPage:
     dynamic_controls_page: DynamicControlsPage = context.page_factory.get_page(DynamicControlsPage)
     dynamic_controls_page.wait_for_page_to_load()
-    assert dynamic_controls_page.is_page_open() is True
+    return dynamic_controls_page
 
 
-@when('the user enables the input field')
+@when("the user removes the checkbox")
+def step_remove_checkbox(context):
+    _get_dynamic_controls_page(context).remove_checkbox()
+
+
+@when("the user enables the input field")
 def step_enable_input_field(context):
-    dynamic_controls_page: DynamicControlsPage = context.page_factory.get_page(DynamicControlsPage)
-    dynamic_controls_page.click_enable_button()
-    dynamic_controls_page.wait_for_enable_message()
-    dynamic_controls_page.wait_for_input_enabled()
+    _get_dynamic_controls_page(context).enable_input_field()
 
 
-@when('the user enters a random text in the input field')
-def step_enter_random_text(context):
-    dynamic_controls_page: DynamicControlsPage = context.page_factory.get_page(DynamicControlsPage)
-    context.entered_text = str(uuid.uuid4())
-    dynamic_controls_page.enter_text(context.entered_text)
+@when('the user types "{text}" in the input field')
+def step_type_in_input_field(context, text):
+    _get_dynamic_controls_page(context).enter_text(text)
 
 
-@then('the input field contains the entered text')
-def step_verify_input_value(context):
-    dynamic_controls_page: DynamicControlsPage = context.page_factory.get_page(DynamicControlsPage)
-    actual_value = dynamic_controls_page.get_input_value()
-    assert actual_value == context.entered_text, (
-        f"Expected input value: {context.entered_text}, Actual input value: {actual_value}"
-    )
+@then("the checkbox is removed")
+def step_verify_checkbox_removed(context):
+    assert not _get_dynamic_controls_page(context).is_checkbox_displayed(), "Checkbox is still displayed"
+
+
+@then("the input field is enabled")
+def step_verify_input_field_enabled(context):
+    assert _get_dynamic_controls_page(context).is_input_field_enabled(), "Input field is not enabled"
+
+
+@then('the input field value is "{expected_value}"')
+def step_verify_input_field_value(context, expected_value):
+    actual_value = _get_dynamic_controls_page(context).get_input_value()
+    assert actual_value == expected_value, f"Expected input value: '{expected_value}', Actual: '{actual_value}'"
+
+
+@then('the message "{expected_message}" is displayed')
+def step_verify_message(context, expected_message):
+    assert _get_dynamic_controls_page(context).is_message_displayed(expected_message), \
+        f"Message '{expected_message}' is not displayed"
