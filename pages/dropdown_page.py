@@ -6,11 +6,12 @@ from framework.ui.elements.label import Label
 from framework.ui.pages.base_page import BasePage
 
 DROPDOWN_LOCATOR = "#dropdown"
+HEADING_TEXT = "Dropdown List"
 
 
 class DropdownPage(BasePage):
     def __init__(self, page: Page):
-        unique_element = Label(page, page.get_by_role("heading", name="Dropdown List"), "Dropdown Page Header")
+        unique_element = Label(page, page.get_by_role("heading", name=HEADING_TEXT), "Dropdown Page Header")
         super().__init__(page, unique_element, "Dropdown Page")
         self._dropdown = Dropdown(page, DROPDOWN_LOCATOR, "Dropdown")
 

@@ -14,14 +14,6 @@ class EnvProvider:
         return value
 
     @staticmethod
-    def basic_auth_user() -> str:
-        return EnvProvider._require_env("BASIC_AUTH_USER")
-
-    @staticmethod
-    def basic_auth_password() -> str:
-        return EnvProvider._require_env("BASIC_AUTH_PASSWORD")
-
-    @staticmethod
     def test_user() -> str:
         return EnvProvider._require_env("TEST_USER")
 

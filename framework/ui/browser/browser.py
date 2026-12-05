@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 from typing import Callable, Any, List, Union
 
 from playwright.sync_api import Page
@@ -6,8 +7,6 @@ from playwright.sync_api import Page
 from framework.ui.browser.dialog import DialogHandler
 from framework.ui.browser.window import WindowManager
 from framework.ui.constants.timeouts import Timeouts
-from framework.utils import http_utils
-from typing import Callable, Any, List, Union, Optional, Dict
 
 logger = logging.getLogger(__name__)
 
@@ -61,47 +60,22 @@ class Browser:
         for key in key_list:
             self.page.keyboard.press(key)
 
-    def set_basic_authentication(self, user: str, password: str) -> None:
+    def take_screenshot(self, screenshot_name: str, is_wait: bool = False, timer: int = None) -> Path:
         """
-        Set basic HTTP authentication headers for the current browser context.
+        Take a screenshot of the current page. Missing folders are created automatically.
 
-        :param user: Username for authentication.
-        :param password: Password for authentication.
-        """
-        header = http_utils.generate_basic_auth_header(user, password)
-        logger.info("Set basic authentication headers")
-        self.page.context.set_extra_http_headers({"Authorization": header})
-
-    def add_cookie(self, name: str, value: str, url: str) -> None:
-        """Add a cookie to the current browser context."""
-        logger.info(f"Add cookie: '{name}'")
-        self.page.context.add_cookies([{"name": name, "value": value, "url": url}])
-
-    def get_cookie(self, name: str) -> Optional[Dict[str, Any]]:
-        """Return the cookie with the given name, or None if it doesn't exist."""
-        logger.info(f"Get cookie: '{name}'")
-        return next((cookie for cookie in self.page.context.cookies() if cookie["name"] == name), None)
-
-    def clear_cookies(self) -> None:
-        """Remove all cookies from the current browser context."""
-        logger.info("Clear all cookies")
-        self.page.context.clear_cookies()
-        
-    def take_screenshot(self, screenshot_name: str, is_wait: bool = False, timer: int = None) -> None:
-        """
-        Take a screenshot of the current page.
-
-        :param screenshot_name: Filename (without extension) for the screenshot.
+        :param screenshot_name: Path and filename (without extension) for the screenshot.
         :param is_wait: Whether to wait before taking the screenshot.
         :param timer: Milliseconds to wait before taking the screenshot.
+        :return: Path of the saved screenshot file.
         """
         logger.info(f"Taking screenshot: {screenshot_name}")
-        try:
-            if is_wait and timer:
-                self.wait_for_delay(timer)
-            self.page.screenshot(path=f"{screenshot_name}.png")
-        except Exception as e:
-            logger.error(f"Error taking screenshot: {e}")
+        if is_wait and timer:
+            self.wait_for_delay(timer)
+        screenshot_path = Path(f"{screenshot_name}.png")
+        screenshot_path.parent.mkdir(parents=True, exist_ok=True)
+        self.page.screenshot(path=str(screenshot_path))
+        return screenshot_path
 
     def wait_for_delay(self, timeout: int = Timeouts.DEFAULT_DELAY) -> None:
         """Waits for the given `timeout` in milliseconds."""

@@ -1,7 +1,7 @@
-import random
-import string
+from typing import List
 
 EMPTY_STRING = ''
+LIST_SEPARATOR = ','
 
 
 class CharLiterals:
@@ -14,11 +14,6 @@ class CharLiterals:
     TAB = '\t'
 
 
-def generate_random_string(length: int = 10) -> str:
-    """Generate random string of the specified length"""
-    return ''.join(random.choices(string.ascii_letters + string.digits, k=length))
-
-
 def mask_secret(text: str, mask_char: str = CharLiterals.ASTERISK) -> str:
     """
     Masks all characters in the string, replacing them with mask_char,
@@ -29,3 +24,8 @@ def mask_secret(text: str, mask_char: str = CharLiterals.ASTERISK) -> str:
     :return: The masked string.
     """
     return ''.join([mask_char if s.strip() else s for s in text])
+
+
+def parse_list(text: str) -> List[str]:
+    """Split a separated string (e.g. from a feature file) into a list of trimmed values."""
+    return [item.strip() for item in text.split(LIST_SEPARATOR)]

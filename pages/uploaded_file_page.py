@@ -5,12 +5,15 @@ from framework.ui.elements.label import Label
 from framework.ui.pages.base_page import BasePage
 
 
+HEADING_TEXT = "File Uploaded!"
+
+
 class UploadedFilePage(BasePage):
 
     def __init__(self, page: Page):
         unique_element = Label(
             page,
-            page.get_by_role("heading", name="File Uploaded!"),
+            page.get_by_role("heading", name=HEADING_TEXT),
             "Uploaded File Page Header"
         )
 

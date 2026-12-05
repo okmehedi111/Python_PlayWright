@@ -2,28 +2,18 @@ import json
 import logging
 import os
 from enum import Enum
-from pathlib import Path
 from typing import Dict
 
 import allure
 from allure_commons.types import AttachmentType
-from behave import use_fixture
 from behave.model_core import Status
 from playwright.sync_api import sync_playwright
 
-from configs.settings import DEFAULT_CONFIGURATION_FILE, TEST_APP_URL
+from configs.settings import DEFAULT_CONFIGURATION_FILE, PROJECT_ROOT_DIR, TEST_APP_URL
 from framework.logger import logger
 from framework.ui.browser.browser import Browser
 from framework.ui.browser.window import DEFAULT_VIEWPORT_SIZE
 from framework.ui.constants.timeouts import Timeouts
-from tests.features.fixtures import cleanup_download_dir, register_dialog_handler
-
-PROJECT_ROOT_DIR = Path(__file__).parent.parent.parent.resolve()
-
-FIXTURES = {
-    "register_dialog_handler": register_dialog_handler,
-    "cleanup_download_dir": cleanup_download_dir,
-}
 
 
 class BrowserType(Enum):
@@ -70,12 +60,6 @@ def after_all(context):
         context.playwright.stop()
 
 
-def before_feature(context, feature):
-    """Setup environment before each feature."""
-    for tag in feature.tags:
-        use_fixture_by_tag(tag, context)
-
-
 class PageFactory:
     def __init__(self, browser: Browser):
         self._browser = browser
@@ -87,6 +71,12 @@ class PageFactory:
             self._pages[key] = page_class(self._browser.page)
         return self._pages[key]
 
+    def get_loaded_page(self, page_class):
+        """Return the page object and wait until its unique element is displayed."""
+        page = self.get_page(page_class)
+        page.wait_for_page_to_load()
+        return page
+
 
 def before_scenario(context, scenario):
     """Setup environment before each scenario."""
@@ -96,9 +86,6 @@ def before_scenario(context, scenario):
         context.headless
     )
     context.page_factory = PageFactory(context.browser)
-
-    for tag in scenario.tags:
-        use_fixture_by_tag(tag, context)
 
     context.browser.open_url(TEST_APP_URL)
 
@@ -128,17 +115,3 @@ def parse_config(config_path: str = DEFAULT_CONFIGURATION_FILE) -> Dict[str, str
     except FileNotFoundError:
         raise Exception(f"Configuration file not found at: {config_path}")
     return data
-
-
-def use_fixture_by_tag(tag, context):
-    # Accordingly Naming Convention for Fixture Tags,
-    # fixture tags should start with "@fixture.*" prefix to improve readability in feature files
-
-    fixture_prefix = "fixture."
-    if tag.startswith(fixture_prefix):
-        fixture_name = tag[len(fixture_prefix):]
-        fixture_func = FIXTURES.get(fixture_name)
-        if fixture_func:
-            use_fixture(fixture_func, context)
-        else:
-            logging.warning(f"Fixture '{fixture_name}' is not registered")

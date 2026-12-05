@@ -1,8 +1,4 @@
 {
-  "user": "admin",
-  "password": "admin",
-  "download_file_name": "test.txt",
-  "download_dir": "downloads",
-  "file_for_upload": "test_file.txt",
+  "file_for_upload": "test_upload.txt",
   "source_dir": "tests/resources"
 }

@@ -7,14 +7,16 @@ from framework.ui.elements.label import Label
 from framework.ui.pages.base_page import BasePage
 
 DELETE_BUTTONS_LOCATOR = "#elements button"
+HEADING_TEXT = "Add/Remove Elements"
+ADD_ELEMENT_BUTTON_NAME = "Add Element"
 
 
 class AddRemoveElementsPage(BasePage):
     def __init__(self, page: Page):
-        unique_element = Label(page, page.get_by_role("heading", name="Add/Remove Elements"),
+        unique_element = Label(page, page.get_by_role("heading", name=HEADING_TEXT),
                                "Add/Remove Elements Page Header")
         super().__init__(page, unique_element, "Add/Remove Elements Page")
-        self._add_button = Button(page, page.get_by_role("button", name="Add Element"), "Add Element button")
+        self._add_button = Button(page, page.get_by_role("button", name=ADD_ELEMENT_BUTTON_NAME), "Add Element button")
         self._delete_buttons = ElementsList(page, DELETE_BUTTONS_LOCATOR, "Delete buttons", Button)
 
     @step("Add {count} elements")

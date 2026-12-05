@@ -21,6 +21,7 @@ class ElementType(Enum):
     ELEMENT = "Element"
     FILE_UPLOADER = "File Uploader"
     IFRAME = "iFrame"
+    IMAGE = "Image"
     INPUT = "Input"
     LABEL = "Label"
     TABLE = "Table"

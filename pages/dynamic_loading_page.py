@@ -8,14 +8,16 @@ from framework.ui.pages.base_page import BasePage
 
 LOADING_INDICATOR_LOCATOR = "#loading"
 RESULT_TEXT_LOCATOR = "#finish h4"
+HEADING_TEXT = "Dynamically Loaded Page Elements"
+START_BUTTON_NAME = "Start"
 
 
 class DynamicLoadingPage(BasePage):
     def __init__(self, page: Page):
-        unique_element = Label(page, page.get_by_role("heading", name="Dynamically Loaded Page Elements"),
+        unique_element = Label(page, page.get_by_role("heading", name=HEADING_TEXT),
                                "Dynamic Loading Page Header")
         super().__init__(page, unique_element, "Dynamic Loading Page")
-        self._start_button = Button(page, page.get_by_role("button", name="Start"), "Start button")
+        self._start_button = Button(page, page.get_by_role("button", name=START_BUTTON_NAME), "Start button")
         self._loading_indicator = Label(page, LOADING_INDICATOR_LOCATOR, "Loading indicator")
         self._result_text = Label(page, RESULT_TEXT_LOCATOR, "Loaded text")
 

@@ -7,11 +7,12 @@ from framework.ui.elements.label import Label
 from framework.ui.pages.base_page import BasePage
 
 CHECKBOXES_LOCATOR = "#checkboxes input[type='checkbox']"
+HEADING_TEXT = "Checkboxes"
 
 
 class CheckboxesPage(BasePage):
     def __init__(self, page: Page):
-        unique_element = Label(page, page.get_by_role("heading", name="Checkboxes"), "Checkboxes Page Header")
+        unique_element = Label(page, page.get_by_role("heading", name=HEADING_TEXT), "Checkboxes Page Header")
         super().__init__(page, unique_element, "Checkboxes Page")
         self._checkboxes = ElementsList(page, CHECKBOXES_LOCATOR, "Checkboxes", Checkbox)
 

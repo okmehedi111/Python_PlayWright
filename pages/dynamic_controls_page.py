@@ -10,16 +10,19 @@ from framework.ui.pages.base_page import BasePage
 CHECKBOX_LOCATOR = "#checkbox input"
 INPUT_FIELD_LOCATOR = "#input-example input"
 MESSAGE_LOCATOR = "#message"
+HEADING_TEXT = "Dynamic Controls"
+REMOVE_BUTTON_NAME = "Remove"
+ENABLE_BUTTON_NAME = "Enable"
 
 
 class DynamicControlsPage(BasePage):
     def __init__(self, page: Page):
-        unique_element = Label(page, page.get_by_role("heading", name="Dynamic Controls"),
+        unique_element = Label(page, page.get_by_role("heading", name=HEADING_TEXT),
                                "Dynamic Controls Page Header")
         super().__init__(page, unique_element, "Dynamic Controls Page")
         self._checkbox = Checkbox(page, CHECKBOX_LOCATOR, "Checkbox")
-        self._remove_button = Button(page, page.get_by_role("button", name="Remove", exact=True), "Remove button")
-        self._enable_button = Button(page, page.get_by_role("button", name="Enable", exact=True), "Enable button")
+        self._remove_button = Button(page, page.get_by_role("button", name=REMOVE_BUTTON_NAME, exact=True), "Remove button")
+        self._enable_button = Button(page, page.get_by_role("button", name=ENABLE_BUTTON_NAME, exact=True), "Enable button")
         self._input_field = Input(page, INPUT_FIELD_LOCATOR, "Input field")
 
     @step("Remove the checkbox and wait until it disappears")

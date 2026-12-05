@@ -1,8 +1,7 @@
 import logging
 
-from playwright.sync_api import Locator, Page
+from playwright.sync_api import Page
 
-from framework.ui.constants.elements import WaitForState
 from framework.ui.constants.timeouts import Timeouts
 from framework.ui.elements.base_element import BaseElement
 
