@@ -3,6 +3,7 @@ from playwright.sync_api import Page
 from framework.ui.elements.label import Label
 from framework.ui.elements.button import Button
 from framework.ui.pages.base_page import BasePage
+from framework.ui.decorators.decorators import step
 
 class SecureAreaPage(BasePage):
     def __init__(self, page: Page):
@@ -11,8 +12,10 @@ class SecureAreaPage(BasePage):
         self._message = Label(page, page.get_by_role("heading", name=re.compile(r"Welcome to the Secure Area", re.IGNORECASE)), "Success message")
         self._logout_button = Button(page, page.get_by_text("Logout", exact=True), "Logout link")
 
+    @step("secure Area message")
     def get_message_text(self) -> str:
         return self._message.get_text()
 
+    @step("Click logout button")
     def click_logout_button(self) -> None:
         self._logout_button.click()

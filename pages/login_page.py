@@ -3,6 +3,7 @@ from framework.ui.elements.label import Label
 from framework.ui.elements.input import Input
 from framework.ui.elements.button import Button
 from framework.ui.pages.base_page import BasePage
+from framework.ui.decorators.decorators import step
 
 class LoginPage(BasePage):
     def __init__(self, page: Page):
@@ -12,11 +13,14 @@ class LoginPage(BasePage):
         self._password_input = Input(page, page.get_by_label("Password"), "Password input")
         self._login_button = Button(page, page.get_by_role("button", name="Login"), "Login button")
 
+    @step("username input")
     def type_username(self, username: str) -> None:
         self._username_input.type_text(username)
 
+    @step("password input")
     def type_password(self, password: str) -> None:
         self._password_input.type_secret(password)
 
+    @step("Click login button")
     def click_login_button(self) -> None:
         self._login_button.click()

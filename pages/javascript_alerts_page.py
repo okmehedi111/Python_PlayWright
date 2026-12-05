@@ -3,6 +3,7 @@ from framework.ui.elements.label import Label
 from framework.ui.elements.button import Button
 from framework.ui.elements.input import Input
 from framework.ui.pages.base_page import BasePage
+from framework.ui.decorators.decorators import step
 
 
 class JavascriptAlertsPage(BasePage):
@@ -29,16 +30,19 @@ class JavascriptAlertsPage(BasePage):
             "Prompt Result"
         )
 
+    @step("Click the JS Prompt button")
     def click_js_prompt_button(self) -> None:
         self._js_prompt_button.click()
 
+    @step("Click the JS Confirm button")
     def click_js_confirm_button(self) -> None:
         self._js_confirm_button.click()
 
+    @step("Click the JS Alert button")
     def click_js_alert_button(self) -> None:
         self._js_alert_button.click()
 
+    @step("Get displayed Result message")
     def get_result_text(self) -> str:
         return self._result_label.get_text()
-
 

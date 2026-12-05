@@ -6,7 +6,7 @@ from framework.ui.pages.base_page import BasePage
 
 class FileDownloadPage(BasePage):
 
-    def __init__(self, page: Page, file_name: str):
+    def __init__(self, page: Page):
         unique_element = Label(
             page,
             page.get_by_role("heading", name="File Downloader"),
@@ -15,11 +15,10 @@ class FileDownloadPage(BasePage):
 
         super().__init__(page, unique_element, "File Download Page")
 
-        self._file_link = Label(
-            page,
-            page.get_by_role("link", name=file_name, exact=True),
-            "Download File Link"
+    def click_file_link(self, file_name: str) -> None:
+        file_link = Label(
+            self.page,
+            self.page.get_by_role("link", name=file_name, exact=True),
+            f"Download link: {file_name}"
         )
-
-    def click_file_link(self) -> None:
-        self._file_link.click()
+        file_link.click()
