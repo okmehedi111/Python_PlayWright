@@ -18,7 +18,11 @@ def action(message: str = None):
             context['element'] = self
 
             template = message or func.__name__.replace('_', ' ').capitalize()
-            step_text = template.format(**context)
+            try:
+                step_text = template.format(**context)
+            except (KeyError, IndexError, ValueError) as e:
+                logger.warning(f"Could not format action message '{template}': {e!r}")
+                step_text = template
 
             logger.debug(f"Action: {step_text}")
             return func(self, *args, **kwargs)
@@ -43,8 +47,8 @@ def step(message: str = None):
 
             try:
                 step_text = step_text.format(**arguments)
-            except KeyError as e:
-                logger.warning(f"Missing key in step message: {e}")
+            except (KeyError, IndexError, ValueError) as e:
+                logger.warning(f"Could not format step message '{step_text}': {e!r}")
 
             logger.info(step_text)
             return func(self, *args, **kwargs)

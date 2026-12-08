@@ -16,7 +16,7 @@ class FileDownloadPage(BasePage):
 
         super().__init__(page, unique_element, "File Download Page")
 
-    @step("click download link")
+    @step("Click download link '{file_name}'")
     def click_file_link(self, file_name: str) -> None:
         file_link = Label(
             self.page,

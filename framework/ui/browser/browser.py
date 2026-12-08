@@ -1,5 +1,5 @@
 import logging
-from typing import Callable, Any, List, Union
+from typing import Callable, Any, List, Union, Optional, Dict
 
 from playwright.sync_api import Page
 
@@ -7,7 +7,6 @@ from framework.ui.browser.dialog import DialogHandler
 from framework.ui.browser.window import WindowManager
 from framework.ui.constants.timeouts import Timeouts
 from framework.utils import http_utils
-from typing import Callable, Any, List, Union, Optional, Dict
 
 logger = logging.getLogger(__name__)
 
@@ -87,7 +86,7 @@ class Browser:
         logger.info("Clear all cookies")
         self.page.context.clear_cookies()
         
-    def take_screenshot(self, screenshot_name: str, is_wait: bool = False, timer: int = None) -> None:
+    def take_screenshot(self, screenshot_name: str, is_wait: bool = False, timer: Optional[int] = None) -> None:
         """
         Take a screenshot of the current page.
 

@@ -84,7 +84,7 @@ class BaseElement(ABC):
         :return: The value of the CSS property.
         """
         logger.debug(f"Get CSS property '{property_name}' from element: {self}")
-        return self.locator.evaluate(f"el => getComputedStyle(el).getPropertyValue('{property_name}')")
+        return self.locator.evaluate("(el, name) => getComputedStyle(el).getPropertyValue(name)", property_name)
 
     def get_html(self) -> str:
         """
@@ -108,7 +108,7 @@ class BaseElement(ABC):
     @action('JS click on {element}')
     def click_by_js(self) -> None:
         """Clicks on the element using JavaScript."""
-        self._page.evaluate("el => el.click()", self.locator)
+        self.locator.evaluate("el => el.click()")
 
     @action('Double click on {element}')
     def double_click(self, modifier=None, delay=0) -> None:
@@ -161,7 +161,7 @@ class BaseElement(ABC):
     @action('Scroll to element {element}')
     def scroll_into_view(self) -> None:
         """Scrolls the element into view."""
-        self._page.evaluate("el => el.scrollIntoView({block: 'center'})", self.locator)
+        self.locator.evaluate("el => el.scrollIntoView({block: 'center'})")
 
     def _click(self, button: MouseButton = MouseButton.LEFT, double: bool = False,
                modifier: Optional[Union[str, List[str]]] = None, delay: int = 0) -> None:

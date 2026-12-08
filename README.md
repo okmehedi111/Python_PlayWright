@@ -6,7 +6,7 @@ A framework for test automation using the Behavior Driven Development (BDD) appr
 
 ```
 ├── .env.example            # Template for environment variables (secrets)
-├── configs/                # Configuration files (settings.py, test_data.json)
+├── configs/                # Configuration files (settings.py, test_data/configuration.json)
 ├── framework/              # Core framework components
 │   ├── logger/             # Custom logging implementation
 │   ├── ui/                 # UI components
@@ -89,3 +89,4 @@ behave -D browser=webkit -D headless=true tests/features
 ```bash
 # Display allure report
 allure serve allure-results
+```

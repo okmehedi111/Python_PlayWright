@@ -1,8 +1,10 @@
+import inspect
 import logging
 from enum import Enum
-from typing import Callable
+from typing import Callable, Optional
 
 from playwright.sync_api import Page, Dialog as PlaywrightDialog
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from framework.ui.constants.page_events import PageEvent
 from framework.ui.constants.timeouts import Timeouts
@@ -21,6 +23,7 @@ class DialogHandler:
 
     def __init__(self, page: Page):
         self._page = page
+        self._active_handler: Optional[Callable[[PlaywrightDialog], None]] = None
 
     @property
     def page(self) -> Page:
@@ -46,7 +49,7 @@ class DialogHandler:
             logger.debug(message) if should_be_open else logger.warning(message)
             return True if should_be_open else False
 
-        except TimeoutError:
+        except PlaywrightTimeoutError:
             message = (
                 "Dialog did not appear within timeout."
                 if should_be_open else
@@ -94,14 +97,27 @@ class DialogHandler:
         """
         logger.info("Register dialog handler")
 
+        # Only one handler may be active: a previous handler would still fire for the next dialog
+        # and the two handlers would fight over the same dialog (e.g. accept vs. dismiss).
+        self._remove_active_handler()
+
+        accepts_text = len(inspect.signature(action_func).parameters) > 1
+
         def dialog_handler(dialog: PlaywrightDialog):
-            if dialog.type == DialogType.PROMPT.value:
+            if dialog.type == DialogType.PROMPT.value and accepts_text:
                 action_func(dialog, prompt_text)
             else:
                 action_func(dialog)
 
         self.page.on(PageEvent.DIALOG.value, dialog_handler)
+        self._active_handler = dialog_handler
         logger.debug("Dialog handler registered")
+
+    def _remove_active_handler(self) -> None:
+        """Remove the previously registered dialog handler, if any."""
+        if self._active_handler is not None:
+            self.page.remove_listener(PageEvent.DIALOG.value, self._active_handler)
+            self._active_handler = None
 
     @staticmethod
     def accept(dialog: PlaywrightDialog) -> None:

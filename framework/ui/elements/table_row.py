@@ -33,7 +33,7 @@ class TableRow(BaseElement):
 
         :return: A list of strings representing the text in each cell.
         """
-        logging.debug(f"Retrieving text values from '{self._name}'")
+        logger.debug(f"Retrieving text values from '{self._name}'")
 
         row_cells = self.get_row_cells()
         return [cell.get_text() for cell in row_cells]

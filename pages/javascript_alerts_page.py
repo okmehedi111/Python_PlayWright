@@ -27,7 +27,7 @@ class JavascriptAlertsPage(BasePage):
         self._result_label = Label(
             page,
             page.locator("#result"),
-            "Prompt Result"
+            "Result Message"
         )
 
     @step("Click the JS Prompt button")

@@ -20,6 +20,10 @@ from tests.features.fixtures import cleanup_download_dir, register_dialog_handle
 
 PROJECT_ROOT_DIR = Path(__file__).parent.parent.parent.resolve()
 
+SCREENSHOT_TIMEOUT = 5000  # ms; a stuck screenshot must not block the run for 30 s
+
+TRUE_VALUES = {"1", "true", "yes", "y", "on"}
+
 FIXTURES = {
     "register_dialog_handler": register_dialog_handler,
     "cleanup_download_dir": cleanup_download_dir,
@@ -49,6 +53,18 @@ def _get_browser(playwright: sync_playwright, browser_type: BrowserType, headles
     return custom_browser
 
 
+def parse_bool(value, default: bool = False) -> bool:
+    """
+    Convert a -D userdata value (e.g. 'true', 'False', '1') to a bool.
+
+    behave 1.2.6's userdata.getbool() imports 'distutils', which was removed in Python 3.12,
+    so the value is parsed here instead.
+    """
+    if value is None:
+        return default
+    return str(value).strip().lower() in TRUE_VALUES
+
+
 def before_all(context):
     """Setup environment before all tests (similar to pytest_configure)."""
     allure_dir = PROJECT_ROOT_DIR.joinpath(context.config.userdata.get("allure_report_dir", "allure-results")).resolve()
@@ -56,7 +72,7 @@ def before_all(context):
 
     userdata = context.config.userdata
     context.browser_type = userdata.get('browser', BrowserType.CHROMIUM.value)
-    context.headless = userdata.getbool('headless', False)
+    context.headless = parse_bool(userdata.get('headless'), default=False)
     config_file = userdata.get('config', DEFAULT_CONFIGURATION_FILE)
 
     logger.setup_logger()
@@ -112,18 +128,22 @@ def after_scenario(context, scenario):
 def after_step(context, step):
     if step.status == Status.failed:
         if hasattr(context, "browser") and context.browser:
-            allure.attach(
-                context.browser.page.screenshot(),
-                name="Screenshot",
-                attachment_type=AttachmentType.PNG
-            )
+            try:
+                allure.attach(
+                    context.browser.page.screenshot(timeout=SCREENSHOT_TIMEOUT),
+                    name="Screenshot",
+                    attachment_type=AttachmentType.PNG
+                )
+            except Exception as e:
+                # Never let a failed screenshot hide the real test failure
+                logging.warning(f"Could not take a screenshot for the failed step: {e}")
 
 
 def parse_config(config_path: str = DEFAULT_CONFIGURATION_FILE) -> Dict[str, str]:
     """Parse the configuration file."""
     config_path = PROJECT_ROOT_DIR.joinpath(config_path).resolve()
     try:
-        with open(config_path, "r") as file:
+        with open(config_path, "r", encoding="utf-8") as file:
             data = json.load(file)
     except FileNotFoundError:
         raise Exception(f"Configuration file not found at: {config_path}")

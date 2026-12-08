@@ -36,7 +36,7 @@ def load_config(config_path: pathlib.Path) -> Dict[str, Any]:
     if not config_path.exists():
         raise FileNotFoundError(f"Logger config file '{config_path}' not found")
 
-    with config_path.open('rt') as f:
+    with config_path.open('rt', encoding='utf-8') as f:
         return yaml.safe_load(f)
 
 

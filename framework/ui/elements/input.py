@@ -47,8 +47,14 @@ class Input(BaseElement):
 
     def _type_text(self, text: str, clear: bool = False) -> None:
         if not text:
-            logger.warning(f"Attempted to type an empty value into '{self._name}' element.")
+            if clear:
+                self.locator.fill("")
+            else:
+                logger.warning(f"Attempted to type an empty value into '{self._name}' element.")
             return
 
-        self.locator.fill(text) if clear else self.locator.type(text)
+        if clear:
+            self.locator.fill(text)
+        else:
+            self.locator.press_sequentially(text)
 

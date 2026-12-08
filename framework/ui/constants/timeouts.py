@@ -7,4 +7,4 @@ class Timeouts:
     WAIT_LOADER_DISAPPEAR = 10000
     WAIT_PAGE_LOAD = 30000
     FILE_DOWNLOAD = 30000
-    POLLING_INTERVAL_S = 10  # seconds, used by file download polling
+    POLLING_INTERVAL_S = 1  # seconds, used by file download polling

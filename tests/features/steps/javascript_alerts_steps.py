@@ -28,7 +28,10 @@ def step_click_js_prompt_and_enter_text(context, input_text):
 @then('the result message is "{expected_message}"')
 def step_verify_result_message(context, expected_message):
     alerts_page: JavascriptAlertsPage = context.page_factory.get_page(JavascriptAlertsPage)
-    assert alerts_page.get_result_text() == expected_message
+    actual_message = alerts_page.get_result_text()
+    assert actual_message == expected_message, (
+        f"Expected result message: '{expected_message}', Actual: '{actual_message}'"
+    )
 
 
 

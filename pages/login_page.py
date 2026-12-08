@@ -13,11 +13,11 @@ class LoginPage(BasePage):
         self._password_input = Input(page, page.get_by_label("Password"), "Password input")
         self._login_button = Button(page, page.get_by_role("button", name="Login"), "Login button")
 
-    @step("username input")
+    @step("Type username")
     def type_username(self, username: str) -> None:
         self._username_input.type_text(username)
 
-    @step("password input")
+    @step("Type password")
     def type_password(self, password: str) -> None:
         self._password_input.type_secret(password)
 

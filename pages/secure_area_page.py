@@ -12,7 +12,7 @@ class SecureAreaPage(BasePage):
         self._message = Label(page, page.get_by_role("heading", name=re.compile(r"Welcome to the Secure Area", re.IGNORECASE)), "Success message")
         self._logout_button = Button(page, page.get_by_text("Logout", exact=True), "Logout link")
 
-    @step("secure Area message")
+    @step("Get secure area message")
     def get_message_text(self) -> str:
         return self._message.get_text()
 
