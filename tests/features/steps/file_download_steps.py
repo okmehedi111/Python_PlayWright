@@ -4,7 +4,7 @@ from framework.utils.config_parser import get_config_value
 from pages.file_download_page import FileDownloadPage
 
 
-@then("the 'File Download' page is open")
+@then('the "File Download" page is open')
 def step_file_download_page_is_open(context):
     file_download_page: FileDownloadPage = context.page_factory.get_page(FileDownloadPage)
     file_download_page.wait_for_page_to_load()

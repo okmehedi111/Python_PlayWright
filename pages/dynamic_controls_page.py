@@ -1,5 +1,6 @@
 from playwright.sync_api import Page
 
+from framework.ui.decorators.decorators import step
 from framework.ui.elements.label import Label
 from framework.ui.elements.button import Button
 from framework.ui.elements.input import Input
@@ -36,12 +37,15 @@ class DynamicControlsPage(BasePage):
             "Enable Message"
         )
 
+    @step("Click enable button")
     def click_enable_button(self) -> None:
         self._enable_button.click()
 
+    @step("Wait for message to be displayed")
     def wait_for_enable_message(self) -> None:
         self._message.state.wait_for_displayed()
 
+    @step("Wait for input field enabled")
     def wait_for_input_enabled(self) -> None:
         self._input_field.state.wait_for_enabled()
 

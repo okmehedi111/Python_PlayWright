@@ -3,7 +3,7 @@ from behave import when, then
 from pages.iframe_page import IframePage
 
 
-@then("the 'iFrame' page is open")
+@then('the "iFrame" page is open')
 def step_iframe_page_is_open(context):
     iframe_page: IframePage = context.page_factory.get_page(IframePage)
     iframe_page.wait_for_page_to_load()

@@ -5,7 +5,7 @@ from behave import when, then
 from pages.dynamic_controls_page import DynamicControlsPage
 
 
-@then("the 'Dynamic Controls' page is open")
+@then('the "Dynamic Controls" page is open')
 def step_dynamic_controls_page_is_open(context):
     dynamic_controls_page: DynamicControlsPage = context.page_factory.get_page(DynamicControlsPage)
     dynamic_controls_page.wait_for_page_to_load()
@@ -20,7 +20,7 @@ def step_enable_input_field(context):
     dynamic_controls_page.wait_for_input_enabled()
 
 
-@when('the user enters a random text in the input field')
+@when('the user enters random text in the input field')
 def step_enter_random_text(context):
     dynamic_controls_page: DynamicControlsPage = context.page_factory.get_page(DynamicControlsPage)
     context.entered_text = str(uuid.uuid4())

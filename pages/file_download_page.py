@@ -1,5 +1,6 @@
 from playwright.sync_api import Page
 
+from framework.ui.decorators.decorators import step
 from framework.ui.elements.label import Label
 from framework.ui.pages.base_page import BasePage
 
@@ -15,6 +16,7 @@ class FileDownloadPage(BasePage):
 
         super().__init__(page, unique_element, "File Download Page")
 
+    @step("click download link")
     def click_file_link(self, file_name: str) -> None:
         file_link = Label(
             self.page,

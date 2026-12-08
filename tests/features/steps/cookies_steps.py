@@ -3,7 +3,7 @@ from behave import when, then
 from configs.settings import TEST_APP_URL
 
 
-@when('the user adds a cookie "{name}" with value "{value}"')
+@when('the user adds a cookie "{name}" with the value "{value}"')
 def step_add_cookie(context, name, value):
     context.browser.add_cookie(name, value, TEST_APP_URL)
 

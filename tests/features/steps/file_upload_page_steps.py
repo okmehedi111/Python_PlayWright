@@ -4,7 +4,7 @@ from pages.file_upload_page import FileUploadPage
 from tests.features.fixtures import get_file_for_upload
 
 
-@then("the 'File Upload' page is open")
+@then('the "File Upload" page is open')
 def step_file_upload_page_is_open(context):
     file_upload_page: FileUploadPage = context.page_factory.get_page(FileUploadPage)
     file_upload_page.wait_for_page_to_load()

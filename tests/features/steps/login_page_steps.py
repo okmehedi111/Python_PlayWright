@@ -10,7 +10,7 @@ def step_impl(context):
     login_page.type_password(EnvProvider.test_password())
     login_page.click_login_button()
 
-@then("the 'Form Authentication' page is open")
+@then('the "Form Authentication" page is open')
 def step_impl(context):
     login_page: LoginPage = context.page_factory.get_page(LoginPage)
     login_page.wait_for_page_to_load()

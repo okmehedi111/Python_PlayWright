@@ -3,7 +3,7 @@ from behave import then
 from pages.nested_frames import NestedFramesPage
 
 
-@then("the 'Nested Frames' page is open")
+@then('the "Nested Frames" page is open')
 def step_nested_frames_page_is_open(context):
     nested_frames_page: NestedFramesPage = context.page_factory.get_page(NestedFramesPage)
     nested_frames_page.wait_for_page_to_load()

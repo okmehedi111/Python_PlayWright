@@ -4,14 +4,14 @@ from pages.multiple_window_page import MultipleWindowsPage
 from pages.new_window_page import NewWindowPage
 
 
-@then("the 'Multiple Windows' page is open")
+@then('the "Multiple Windows" page is open')
 def step_multiple_windows_page_is_open(context):
     multiple_windows_page: MultipleWindowsPage = context.page_factory.get_page(MultipleWindowsPage)
     multiple_windows_page.wait_for_page_to_load()
     assert multiple_windows_page.is_page_open() is True
 
 
-@when('the user opens a new window')
+@when('the user clicks on the "Click Here" link to open a new window')
 def step_open_new_window(context):
     multiple_windows_page: MultipleWindowsPage = context.page_factory.get_page(MultipleWindowsPage)
     # Pass the method itself (no parentheses): open_in_new_tab runs it
@@ -19,7 +19,7 @@ def step_open_new_window(context):
     context.browser.open_in_new_tab(multiple_windows_page.click_here)
 
 
-@then("the 'New Window' page is open")
+@then('the "New Window" page is open')
 def step_new_window_page_is_open(context):
     new_window_page: NewWindowPage = context.page_factory.get_page(NewWindowPage)
     new_window_page.wait_for_page_to_load()

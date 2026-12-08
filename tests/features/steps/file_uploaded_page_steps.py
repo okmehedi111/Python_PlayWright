@@ -3,7 +3,7 @@ from behave import then
 from pages.uploaded_file_page import UploadedFilePage
 
 
-@then("the 'File Uploaded' page is open")
+@then('the "File Uploaded" page is open')
 def step_file_uploaded_page_is_open(context):
     uploaded_file_page: UploadedFilePage = context.page_factory.get_page(UploadedFilePage)
     uploaded_file_page.wait_for_page_to_load()

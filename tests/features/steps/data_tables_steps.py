@@ -7,7 +7,7 @@ from pages.data_tables_page import DataTablesPage
 TOLERANCE = 0.01  # one cent
 
 
-@then("the 'Data Tables' page is open")
+@then('the "Data Tables" page is open')
 def step_data_tables_page_is_open(context):
     data_tables_page: DataTablesPage = context.page_factory.get_page(DataTablesPage)
     data_tables_page.wait_for_page_to_load()
