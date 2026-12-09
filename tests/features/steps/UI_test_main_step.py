@@ -1,11 +1,11 @@
 from behave import given, when, then
-from configs.settings import TEST_APP_URL2
+from configs.settings import Test_APP_URL2
 from playwright.sync_api import expect
 from framework.utils.string_utils import generate_random_string
 
 @given('UI Test Automation Playground page is open')
 def test_automation_playground_page(context):
-    context.browser.page.goto(TEST_APP_URL2)
+    context.browser.page.goto(Test_APP_URL2)
     header = context.browser.page.locator("#title")
     expect(header).to_contain_text("UI Test Automation")
 
