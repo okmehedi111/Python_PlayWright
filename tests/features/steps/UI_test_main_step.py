@@ -34,7 +34,7 @@ def test_login_button(context, button_name):
 @then('the Welcome message with the user name is displayed')
 def test_welcome_message(context):
     message = context.browser.page.locator("#loginstatus")
-    expect(message).to_contain_text(f"Welcome, {context.username}!")
+    expect(message).to_have_text(f"{context.username}!")
 
 
 
