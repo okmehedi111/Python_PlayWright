@@ -2,6 +2,6 @@
 python -m venv .venv
 call .venv\Scripts\activate
 pip install -r requirements.txt
-playwright install %BROWSER%
+playwright install chromium
 if exist allure-results rmdir /s /q allure-results
-behave -D browser=%BROWSER% -D headless=%HEADLeSS% %TAGS%
+behave -D headless=true
