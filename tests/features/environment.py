@@ -30,7 +30,9 @@ def _get_browser(playwright: sync_playwright, browser_type: BrowserType, headles
     }
     browser = browser_map.get(browser_type, playwright.chromium)
     browser_instance = browser.launch(headless=headless)
-    context = browser_instance.new_context(viewport=DEFAULT_VIEWPORT_SIZE)
+    # A fixed viewport makes window.screen report that viewport, so "maximize" would change nothing.
+    viewport_options = {"viewport": DEFAULT_VIEWPORT_SIZE} if headless else {"no_viewport": True}
+    context = browser_instance.new_context(**viewport_options)
     context.set_default_timeout(Timeouts.WAIT_PAGE_LOAD)
 
     page = context.new_page()
@@ -54,6 +56,7 @@ def before_all(context):
 
     context.test_config = parse_config(config_file)
     context.playwright = sync_playwright().start()
+
 
 def after_all(context):
     if hasattr(context, 'playwright') and context.playwright:
@@ -95,6 +98,7 @@ def after_scenario(context, scenario):
     if hasattr(context, 'browser') and context.browser:
         context.browser.page.close()
         context.browser.page.context.browser.close()
+
 
 def after_step(context, step):
     if step.status == Status.failed:

@@ -1,7 +1,7 @@
 import logging
 from typing import Callable
 
-from playwright.sync_api import Locator, expect
+from playwright.sync_api import Locator, TimeoutError as PlaywrightTimeoutError, expect
 
 from framework.ui.constants.elements import WaitForState, ElementState
 from framework.ui.constants.timeouts import Timeouts
@@ -67,9 +67,10 @@ class ElementStateHandler:
                                        expected: bool = True, no_throw: bool = False) -> None:
         """Wait for the element to be in/out of the viewport."""
         state = ElementState.IN_VIEWPORT if expected else ElementState.OUT_OF_VIEWPORT
+        assertion = expect(self._locator)
         self._wait_for_condition(
-            condition_func=lambda: expect(self._locator).to_be_in_viewport(timeout) if expected
-            else expect(self._locator).not_to_be_in_viewport(timeout),
+            condition_func=lambda: assertion.to_be_in_viewport(timeout=timeout) if expected
+            else assertion.not_to_be_in_viewport(timeout=timeout),
             state=state.value,
             timeout=timeout,
             no_throw=no_throw
@@ -79,20 +80,22 @@ class ElementStateHandler:
                            no_throw: bool = False) -> None:
         """Wait for the element to be clickable (enabled and visible)."""
         state = ElementState.CLICKABLE if expected else ElementState.NOT_CLICKABLE
-        self._wait_for_condition(
-            condition_func=lambda: expect(self._locator).to_be_enabled(timeout=timeout) and
-                                   expect(self._locator).to_be_visible(timeout=timeout),
-            state=state.value,
-            timeout=timeout,
-            no_throw=no_throw
-        )
+
+        def check_clickable() -> None:
+            if expected:
+                expect(self._locator).to_be_visible(timeout=timeout)
+                expect(self._locator).to_be_enabled(timeout=timeout)
+            else:
+                expect(self._locator).to_be_disabled(timeout=timeout)
+
+        self._wait_for_condition(check_clickable, state.value, timeout, no_throw)
 
     def _wait_for_condition(self, condition_func: Callable[[], None], state: str, timeout: int, no_throw: bool) -> None:
         """Generic wait handler for any callable condition."""
         logger.debug(f"Waiting for element '{self._name}' to be '{state}' (timeout: {timeout} ms)")
         try:
             condition_func()
-        except TimeoutError:
+        except (PlaywrightTimeoutError, AssertionError):  # expect() fails with AssertionError
             message = f"Element '{self._name}' was not '{state}' after {timeout} ms"
             if no_throw:
                 logger.warning(message)

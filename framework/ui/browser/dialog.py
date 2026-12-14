@@ -2,7 +2,7 @@ import logging
 from enum import Enum
 from typing import Callable, Optional
 
-from playwright.sync_api import Page, Dialog as PlaywrightDialog
+from playwright.sync_api import Page, Dialog as PlaywrightDialog, TimeoutError as PlaywrightTimeoutError
 
 from framework.ui.constants.page_events import PageEvent
 from framework.ui.constants.timeouts import Timeouts
@@ -53,7 +53,7 @@ class DialogHandler:
             logger.debug(message) if should_be_open else logger.warning(message)
             return True if should_be_open else False
 
-        except TimeoutError:
+        except PlaywrightTimeoutError:
             message = (
                 "Dialog did not appear within timeout."
                 if should_be_open else
@@ -136,4 +136,3 @@ class DialogHandler:
             logger.info(f"Text entered in prompt: {text}")
         else:
             logger.warning("Text input is only valid for prompt dialogs.")
-

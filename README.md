@@ -45,6 +45,13 @@ behave
 behave tests/features/your_test_feature.feature
 ```
 
+## Installation
+
+```bash
+pip install -r requirements.txt
+playwright install
+```
+
 ## Environment Setup (Secrets Management)
 
 Before running the tests for the first time, you must configure your local environment:

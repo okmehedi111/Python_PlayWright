@@ -16,3 +16,4 @@ htmlcov/
 .allure/
 allure-results/
 .env
+screenshots/

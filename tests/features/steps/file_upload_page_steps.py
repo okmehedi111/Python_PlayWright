@@ -6,11 +6,14 @@ from configs.settings import PROJECT_ROOT_DIR
 from framework.utils.config_parser import get_config_value
 from pages.file_upload_page import FileUploadPage
 
+FILE_NAME_KEY = "file_for_upload"
+SOURCE_DIR_KEY = "source_dir"
+
 
 def _get_file_for_upload(test_config: dict) -> Path:
     """Reads file_for_upload + source_dir from configuration.json and checks that the file exists."""
-    file_name = get_config_value(test_config, "file_for_upload")
-    resource_dir = get_config_value(test_config, "source_dir")
+    file_name = get_config_value(test_config, FILE_NAME_KEY, required=True)
+    resource_dir = get_config_value(test_config, SOURCE_DIR_KEY, required=True)
     file_path = PROJECT_ROOT_DIR.joinpath(resource_dir, file_name).resolve()
     if not file_path.is_file():
         raise FileNotFoundError(f"File for upload not found: {file_path}")

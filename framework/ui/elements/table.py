@@ -74,7 +74,7 @@ class Table(BaseElement):
     def parse_table_to_objects(self, data: List[dict], dataclass_type: type) -> List:
         """
         Parse a list of dictionaries (from table rows) into a list of dataclass objects.
-        Note: This mapping is POSITIONAL. The order of columns in the table must exactly 
+        Note: This mapping is POSITIONAL. The order of columns in the table must exactly
         match the order of attributes defined in the dataclass.
 
         :param data: List of dictionaries containing table row data.
@@ -97,4 +97,3 @@ class Table(BaseElement):
         """
         row_data = {attr: row.get(cell_name, None) for cell_name, attr in zip(row.keys(), obj_attrs)}
         return obj_cls(**row_data)
-

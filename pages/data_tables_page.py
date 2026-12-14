@@ -1,4 +1,3 @@
-import logging
 from typing import List, Dict, Optional
 
 from playwright.sync_api import Page
@@ -8,30 +7,22 @@ from framework.ui.elements.label import Label
 from framework.ui.elements.table import Table
 from framework.ui.pages.base_page import BasePage
 
-logger = logging.getLogger(__name__)
-
-CURRENCY_SYMBOL = "$"
+HEADING_LOCATOR = 'h3:has-text("Data Tables")'
+TABLE_1_LOCATOR = "table#table1"
 
 
 class DataTablesPage(BasePage):
 
     def __init__(self, page: Page):
-        header_locator = Label(page, page.locator('h3:has-text("Data Tables")'), "Data Tables Page Header")
+        header_locator = Label(page, page.locator(HEADING_LOCATOR), "Data Tables Page Header")
         super().__init__(page, header_locator, "Data Tables Page")
 
-        self._table_1 = Table(page, "table#table1", "Table 1")
+        self._table_1 = Table(page, TABLE_1_LOCATOR, "Table 1")
 
     @step("Wait for Table #1 to be visible and parse its content")
     def get_table1_content(self) -> List[Dict[str, str]]:
         self._table_1.state.wait_for_displayed()
         return self._table_1.parse_table_content()
-
-    @step("Calculate the total value in the 'Due' column")
-    def get_total_due_value(self, content: List[Dict[str, str]]) -> float:
-        total_due = sum(float(row["Due"].replace(CURRENCY_SYMBOL, "").strip())
-                        for row in content)
-        logger.info(f"Total Due amount: {total_due}{CURRENCY_SYMBOL}")
-        return total_due
 
     @step("Sort table 1 by the '{column_name}' column")
     def sort_by_column(self, column_name: str) -> None:
